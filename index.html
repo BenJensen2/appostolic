@@ -1,0 +1,318 @@
+<style>
+  :root {
+    /* Palette — parchment ground (cooled, deliberately not the AI cream),
+       iron-gall ink, lapis (the precious manuscript pigment), a whisper of gilt. */
+    --paper:      #ECEAE3;
+    --paper-deep: #E3E0D6;
+    --ink:        #191A1E;
+    --ink-soft:   #52545C;
+    --lapis:      #274080;
+    --lapis-lift: #33509E;
+    --gilt:       #A9833B;
+    --hairline:   rgba(25, 26, 30, 0.14);
+
+    --serif: "Hoefler Text", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+    --sans:  system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono:  ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  .astolic {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 5vw, 3rem) 3rem;
+  }
+
+  .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3rem, 8vw, 6rem);
+  }
+
+  /* ── eyebrow / labels ─────────────────────────────── */
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lapis);
+    margin: 0 0 1.4rem;
+  }
+  .eyebrow .dot { color: var(--gilt); }
+
+  /* ── hero / incipit ───────────────────────────────── */
+  .hero {
+    padding-top: clamp(1rem, 4vw, 3rem);
+    opacity: 0;
+    transform: translateY(10px);
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+
+  .wordmark {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2.7rem, 8.5vw, 5.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.14em;
+    text-wrap: nowrap;
+  }
+  .wordmark .rest { display: inline; }
+  .wordmark .join { color: var(--lapis); }  /* reveals App·Astolic */
+
+  /* illuminated initial */
+  .initial {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 0.98em;
+    height: 0.98em;
+    background: var(--lapis);
+    color: var(--paper);
+    border: 1px solid var(--gilt);
+    border-radius: 3px;
+    font-size: 0.96em;
+    line-height: 1;
+    padding-bottom: 0.06em;
+    box-shadow: 0 1px 0 rgba(25,26,30,0.18);
+  }
+
+  .thesis {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+    line-height: 1.4;
+    color: var(--ink);
+    max-width: 30ch;
+    margin: 1.7rem 0 0;
+    text-wrap: balance;
+  }
+  .rule {
+    height: 1px;
+    background: linear-gradient(90deg, var(--gilt) 0%, var(--hairline) 40%, transparent 100%);
+    margin-top: 2.2rem;
+    max-width: 340px;
+  }
+
+  /* ── manifesto ────────────────────────────────────── */
+  .manifesto {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 60ch;
+  }
+  .manifesto p {
+    font-family: var(--serif);
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    line-height: 1.5;
+    margin: 0;
+    padding-left: 1.4rem;
+    border-left: 2px solid var(--paper-deep);
+  }
+  .manifesto p strong { font-weight: 600; color: var(--lapis); font-style: normal; }
+
+  /* ── section scaffolding ──────────────────────────── */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 0.9rem;
+  }
+  .section-head h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .section-head .count {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── the shop: a ledger of what gets built ────────── */
+  .ledger { display: flex; flex-direction: column; }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(9rem, 12rem) 1fr auto;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .row:first-child { border-top: 1px solid var(--hairline); }
+  .row .cat {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+  .row .desc { color: var(--ink-soft); font-size: 0.98rem; line-height: 1.5; }
+  .row .tag {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    color: var(--lapis);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 620px) {
+    .row { grid-template-columns: 1fr auto; }
+    .row .desc { grid-column: 1 / -1; }
+  }
+
+  /* ── how it's built ───────────────────────────────── */
+  .craft {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.75rem;
+  }
+  .craft .item .k {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gilt);
+    display: block;
+    margin-bottom: 0.6rem;
+  }
+  .craft .item p {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  /* ── footer ───────────────────────────────────────── */
+  .foot {
+    border-top: 1px solid var(--hairline);
+    padding-top: 2.2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+    align-items: flex-end;
+  }
+  .foot .decode {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.08rem;
+    color: var(--ink-soft);
+    max-width: 42ch;
+    margin: 0;
+    line-height: 1.5;
+  }
+  .foot .decode b { font-style: normal; color: var(--lapis); font-weight: 600; }
+  .foot a {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gilt);
+    padding-bottom: 2px;
+  }
+  .foot a:hover, .foot a:focus-visible { color: var(--lapis); }
+  a:focus-visible { outline: 2px solid var(--lapis-lift); outline-offset: 3px; border-radius: 1px; }
+
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero { animation: none; opacity: 1; transform: none; }
+  }
+</style>
+
+<div class="astolic">
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow">App <span class="dot">·</span> Apostolic <span class="dot">·</span> a software shop of one</p>
+      <h1 class="wordmark">
+        <span class="initial" aria-hidden="true">A</span>
+        <span class="rest">pp<span class="join">O</span>stolic</span>
+      </h1>
+      <p class="thesis">One builder, sent to make — sharp software for a life of faith, family, and work.</p>
+      <div class="rule" role="presentation"></div>
+    </header>
+
+    <section class="manifesto" aria-label="How I work">
+      <p>I build the tool the moment I feel its absence — then <strong>live inside it</strong>.</p>
+      <p>Each one does a single thing well: read Scripture closely, plan the week, run the business, steward a home.</p>
+      <p>They're instruments for an <strong>ordered life</strong> — mine first, my family's next.</p>
+    </section>
+
+    <section aria-labelledby="shop-h">
+      <div class="section-head">
+        <h2 id="shop-h">The Shop</h2>
+        <span class="count">40+ tools · still counting</span>
+      </div>
+      <div class="ledger">
+        <div class="row">
+          <span class="cat">Faith</span>
+          <span class="desc">Scripture read closely, the daily walk journaled, sound teaching kept and searchable.</span>
+          <span class="tag">read · walk · study</span>
+        </div>
+        <div class="row">
+          <span class="cat">Family</span>
+          <span class="desc">Shared calendars, kids' chore-and-money economies, formation done together.</span>
+          <span class="tag">together</span>
+        </div>
+        <div class="row">
+          <span class="cat">Household</span>
+          <span class="desc">Meals and macros, what we own and where, the home itself, readiness for the unexpected.</span>
+          <span class="tag">steward</span>
+        </div>
+        <div class="row">
+          <span class="cat">Work</span>
+          <span class="desc">A carwash run as software — weekly planning, live operations, and the customer at the center.</span>
+          <span class="tag">operate</span>
+        </div>
+        <div class="row">
+          <span class="cat">Self</span>
+          <span class="desc">Investing decisions, time and energy, weekly planning, quiet discernment — the inner operating system.</span>
+          <span class="tag">order</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="craft-h">
+      <div class="section-head">
+        <h2 id="craft-h">How it's built</h2>
+        <span class="count">one standard, every app</span>
+      </div>
+      <div class="craft">
+        <div class="item">
+          <span class="k">One paved path</span>
+          <p>Every app starts from the same template and the same shared standards — consistent from the first commit.</p>
+        </div>
+        <div class="item">
+          <span class="k">Its own front door</span>
+          <p>Each ships behind real authentication, at its own address — private by default, shared on purpose.</p>
+        </div>
+        <div class="item">
+          <span class="k">Tested before it ships</span>
+          <p>A green gate stands between a change and production. If it isn't verified, it doesn't go out.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p class="decode">From <b>apostolos</b> — <i>one who is sent</i>. Software sent out to serve.</p>
+      <a href="#">hello@appostolic.dev</a>
+    </footer>
+
+  </div>
+</div>
